@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGCSE Physics — Chapter 1: Motion</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --bg2: #0f1528;
+  --bg3: #151c35;
+  --card: #1a2240;
+  --card2: #1f2a4a;
+  --accent: #00d4ff;
+  --accent2: #7c3aed;
+  --accent3: #f59e0b;
+  --accent4: #10b981;
+  --red: #ef4444;
+  --text: #e8edf8;
+  --text2: #9ba8c4;
+  --text3: #6b7a9e;
+  --border: rgba(0,212,255,0.15);
+  --glow: 0 0 30px rgba(0,212,255,0.15);
+  --font-head: 'Playfair Display', serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-body: 'DM Sans', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;overflow-x:hidden;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--accent2);border-radius:3px;}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;padding:2rem;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(124,58,237,0.12) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(0,212,255,0.1) 0%,transparent 50%),radial-gradient(ellipse at 60% 80%,rgba(16,185,129,0.07) 0%,transparent 40%);}
+.grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.04) 1px,transparent 1px);background-size:60px 60px;}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px;}
+.chapter-badge{display:inline-block;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.2em;color:var(--accent);border:1px solid var(--border);padding:.4rem 1.2rem;border-radius:2px;margin-bottom:1.5rem;background:rgba(0,212,255,0.05);}
+.hero h1{font-family:var(--font-head);font-size:clamp(3rem,8vw,6.5rem);font-weight:900;line-height:1;margin-bottom:1rem;background:linear-gradient(135deg,#fff 0%,var(--accent) 50%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:1.2rem;color:var(--text2);margin-bottom:2.5rem;font-weight:300;}
+.hero-tags{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem;}
+.tag{font-family:var(--font-mono);font-size:.7rem;padding:.3rem .8rem;border-radius:2px;letter-spacing:.1em;}
+.tag-blue{background:rgba(0,212,255,0.1);color:var(--accent);border:1px solid rgba(0,212,255,0.2);}
+.tag-purple{background:rgba(124,58,237,0.1);color:#a78bfa;border:1px solid rgba(124,58,237,0.2);}
+.tag-green{background:rgba(16,185,129,0.1);color:var(--accent4);border:1px solid rgba(16,185,129,0.2);}
+.tag-amber{background:rgba(245,158,11,0.1);color:var(--accent3);border:1px solid rgba(245,158,11,0.2);}
+
+/* ── ANIMATED CAR IN HERO ── */
+.hero-anim{width:100%;max-width:700px;height:100px;position:relative;margin:0 auto;}
+.road{position:absolute;bottom:0;left:0;right:0;height:30px;background:linear-gradient(180deg,#1e293b,#0f172a);border-radius:4px;overflow:hidden;}
+.road-line{position:absolute;top:50%;transform:translateY(-50%);height:4px;width:40px;background:var(--accent3);border-radius:2px;animation:roadlines 1s linear infinite;}
+.road-line:nth-child(2){left:20%;animation-delay:-.33s;}
+.road-line:nth-child(3){left:45%;animation-delay:-.66s;}
+.road-line:nth-child(4){left:70%;animation-delay:0s;}
+@keyframes roadlines{0%{left:100%;}100%{left:-60px;}}
+.car{position:absolute;bottom:28px;left:0;animation:carMove 4s cubic-bezier(0.45,0,0.55,1) infinite;}
+@keyframes carMove{0%{left:5%;}40%{left:60%;}60%{left:60%;}100%{left:5%;}}
+.car-body{width:90px;height:35px;background:linear-gradient(135deg,var(--accent2),#4c1d95);border-radius:8px 8px 4px 4px;position:relative;}
+.car-top{width:50px;height:22px;background:linear-gradient(135deg,#6d28d9,var(--accent2));border-radius:8px 8px 0 0;position:absolute;top:-20px;left:15px;}
+.car-window{width:38px;height:14px;background:rgba(0,212,255,0.3);border-radius:4px 4px 0 0;position:absolute;top:2px;left:6px;border:1px solid rgba(0,212,255,0.5);}
+.wheel{width:20px;height:20px;background:#1e293b;border:3px solid var(--text3);border-radius:50%;position:absolute;bottom:-10px;animation:spin 0.5s linear infinite;}
+.wheel::after{content:'';position:absolute;inset:3px;background:var(--text3);border-radius:50%;}
+.wheel-f{left:10px;}
+.wheel-b{right:10px;}
+@keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+.speed-badge{position:absolute;top:0;left:0;font-family:var(--font-mono);font-size:.7rem;color:var(--accent);background:rgba(0,212,255,0.1);border:1px solid var(--border);padding:.2rem .5rem;border-radius:2px;animation:speedChange 4s infinite;}
+@keyframes speedChange{0%,5%{content:'v = 0 m/s';}40%{opacity:1;}45%,55%{opacity:.5;}60%,100%{opacity:1;}}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(10,14,26,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--font-mono);font-size:.85rem;color:var(--accent);letter-spacing:.15em;}
+.nav-links{display:flex;gap:1.5rem;}
+.nav-links a{font-size:.8rem;color:var(--text3);text-decoration:none;font-family:var(--font-mono);letter-spacing:.1em;transition:color .2s;}
+.nav-links a:hover{color:var(--accent);}
+
+/* ── SECTIONS ── */
+.section{padding:5rem 2rem;max-width:1100px;margin:0 auto;}
+.section-header{margin-bottom:3rem;}
+.section-num{font-family:var(--font-mono);font-size:.75rem;color:var(--accent);letter-spacing:.2em;display:block;margin-bottom:.5rem;}
+.section-title{font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.1;}
+.section-title span{color:var(--accent);}
+.divider{width:60px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));margin-top:1rem;border-radius:2px;}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.8rem;transition:transform .3s,box-shadow .3s;}
+.card:hover{transform:translateY(-4px);box-shadow:var(--glow);}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.card-icon{font-size:2rem;margin-bottom:1rem;}
+.card h3{font-family:var(--font-head);font-size:1.3rem;margin-bottom:.6rem;color:var(--text);}
+.card p{color:var(--text2);font-size:.95rem;}
+.accent-blue{border-left:3px solid var(--accent);}
+.accent-purple{border-left:3px solid var(--accent2);}
+.accent-green{border-left:3px solid var(--accent4);}
+.accent-amber{border-left:3px solid var(--accent3);}
+
+/* ── SCALAR VS VECTOR ── */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.compare-card{background:var(--card);border-radius:12px;padding:2rem;border:1px solid var(--border);}
+.compare-card.scalar{border-top:3px solid var(--accent3);}
+.compare-card.vector{border-top:3px solid var(--accent2);}
+.compare-title{font-family:var(--font-mono);font-size:.85rem;letter-spacing:.15em;margin-bottom:1.2rem;}
+.compare-title.s{color:var(--accent3);}
+.compare-title.v{color:var(--accent2);}
+.compare-item{display:flex;align-items:center;gap:.8rem;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:.95rem;color:var(--text2);}
+.compare-item:last-child{border:none;}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.dot-amber{background:var(--accent3);}
+.dot-purple{background:var(--accent2);}
+
+/* ── ANIMATED DEMOS ── */
+.demo-box{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:2rem;margin:1.5rem 0;position:relative;overflow:hidden;}
+.demo-title{font-family:var(--font-mono);font-size:.75rem;color:var(--accent);letter-spacing:.2em;margin-bottom:1.5rem;}
+.track{width:100%;height:60px;background:linear-gradient(180deg,var(--bg2),var(--bg));border-radius:8px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.05);}
+.track-label{font-family:var(--font-mono);font-size:.65rem;color:var(--text3);margin-top:.5rem;display:flex;justify-content:space-between;}
+.obj{width:40px;height:40px;border-radius:50%;position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+
+/* Uniform speed */
+.obj-uniform{background:radial-gradient(circle,var(--accent),rgba(0,212,255,0.3));animation:moveUniform 3s linear infinite;left:0;box-shadow:0 0 15px rgba(0,212,255,0.5);}
+@keyframes moveUniform{0%{left:0%;}100%{left:calc(100% - 40px);}}
+
+/* Accelerating */
+.obj-accel{background:radial-gradient(circle,var(--accent4),rgba(16,185,129,0.3));animation:moveAccel 3s ease-in infinite;left:0;box-shadow:0 0 15px rgba(16,185,129,0.5);}
+@keyframes moveAccel{0%{left:0%;}100%{left:calc(100% - 40px);}}
+
+/* Decelerating */
+.obj-decel{background:radial-gradient(circle,var(--red),rgba(239,68,68,0.3));animation:moveDecel 3s ease-out infinite;left:0;box-shadow:0 0 15px rgba(239,68,68,0.5);}
+@keyframes moveDecel{0%{left:0%;}100%{left:calc(100% - 40px);}}
+
+/* trail effect */
+.trail{position:absolute;top:50%;transform:translateY(-50%);height:3px;border-radius:2px;animation:trailAnim 3s linear infinite;}
+.trail-uniform{background:linear-gradient(90deg,transparent,rgba(0,212,255,0.4));width:calc(100% - 40px);}
+.trail-accel{background:linear-gradient(90deg,transparent 0%,transparent 30%,rgba(16,185,129,0.6) 100%);width:calc(100% - 40px);}
+.trail-decel{background:linear-gradient(90deg,rgba(239,68,68,0.6) 0%,transparent 70%,transparent 100%);width:calc(100% - 40px);}
+@keyframes trailAnim{0%{opacity:0;}50%{opacity:1;}100%{opacity:0;}}
+
+.demo-legend{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1rem;}
+.legend-item{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--text2);}
+.legend-dot{width:10px;height:10px;border-radius:50%;}
+
+/* ── FORMULA CARDS ── */
+.formula-showcase{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin:1.5rem 0;}
+.formula-card{background:var(--card);border-radius:12px;padding:1.5rem;text-align:center;border:1px solid var(--border);position:relative;overflow:hidden;}
+.formula-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(0,212,255,0.05),transparent 60%);}
+.formula-name{font-family:var(--font-mono);font-size:.7rem;color:var(--text3);letter-spacing:.15em;margin-bottom:.8rem;}
+.formula-eq{font-family:var(--font-mono);font-size:1.4rem;color:var(--accent);font-weight:700;margin-bottom:.8rem;}
+.formula-desc{font-size:.8rem;color:var(--text2);}
+.formula-use{display:inline-block;margin-top:.6rem;font-size:.7rem;background:rgba(0,212,255,0.1);color:var(--accent);padding:.2rem .6rem;border-radius:2px;font-family:var(--font-mono);}
+
+/* ── DERIVATION STEPS ── */
+.derive-steps{counter-reset:step;}
+.derive-step{display:flex;gap:1.2rem;align-items:flex-start;padding:1.2rem;background:var(--card);border-radius:10px;margin-bottom:.8rem;border:1px solid var(--border);counter-increment:step;}
+.step-num{width:32px;height:32px;background:linear-gradient(135deg,var(--accent2),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.75rem;font-weight:700;flex-shrink:0;color:white;}
+.step-content{flex:1;}
+.step-content p{color:var(--text2);font-size:.95rem;margin-top:.3rem;}
+.step-eq{font-family:var(--font-mono);font-size:1rem;color:var(--accent3);margin-top:.5rem;padding:.5rem .8rem;background:rgba(245,158,11,0.07);border-radius:6px;display:inline-block;}
+
+/* ── GRAPH SECTION ── */
+.graph-container{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.5rem 0;}
+.graph-card{background:var(--card);border-radius:12px;padding:1.5rem;border:1px solid var(--border);}
+.graph-title{font-family:var(--font-mono);font-size:.75rem;color:var(--accent);letter-spacing:.15em;margin-bottom:1rem;}
+canvas{width:100%!important;border-radius:6px;}
+.graph-key{margin-top:1rem;display:flex;flex-direction:column;gap:.4rem;}
+.graph-key-item{display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--text2);}
+.key-line{width:24px;height:3px;border-radius:2px;}
+
+/* ── FREE FALL ANIM ── */
+.freefall-container{display:flex;gap:2rem;align-items:flex-start;flex-wrap:wrap;}
+.freefall-track{width:80px;height:360px;background:var(--bg2);border-radius:8px;border:1px solid var(--border);position:relative;overflow:hidden;flex-shrink:0;}
+.freefall-ball{width:30px;height:30px;background:radial-gradient(circle,var(--accent3),rgba(245,158,11,0.4));border-radius:50%;position:absolute;top:5px;left:50%;transform:translateX(-50%);box-shadow:0 0 15px rgba(245,158,11,0.5);animation:freeFall 2.5s ease-in infinite;}
+@keyframes freeFall{0%{top:5px;}80%{top:calc(100% - 35px);}100%{top:calc(100% - 35px);opacity:0;}}
+.ff-markers{position:absolute;right:0;top:0;bottom:0;width:30px;display:flex;flex-direction:column;justify-content:space-between;padding:.5rem 0;}
+.ff-marker{font-family:var(--font-mono);font-size:.6rem;color:var(--text3);}
+.freefall-data{flex:1;min-width:200px;}
+.ff-table{width:100%;border-collapse:collapse;margin-top:.5rem;}
+.ff-table th{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);letter-spacing:.1em;padding:.5rem;border-bottom:1px solid var(--border);text-align:left;}
+.ff-table td{font-size:.9rem;color:var(--text2);padding:.5rem;border-bottom:1px solid rgba(255,255,255,0.04);}
+.ff-table td:first-child{font-family:var(--font-mono);color:var(--accent3);}
+
+/* ── REAL WORLD EXAMPLES ── */
+.examples-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin:1.5rem 0;}
+.example-card{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--border);transition:transform .3s;}
+.example-card:hover{transform:translateY(-4px);}
+.example-header{padding:1.2rem 1.5rem;display:flex;align-items:center;gap:.8rem;}
+.example-icon{font-size:1.8rem;}
+.example-name{font-family:var(--font-head);font-size:1.1rem;}
+.example-body{padding:1rem 1.5rem 1.5rem;}
+.example-body p{font-size:.9rem;color:var(--text2);margin-bottom:.8rem;}
+.example-calc{background:var(--bg3);border-radius:8px;padding:.8rem;font-family:var(--font-mono);font-size:.8rem;color:var(--accent);line-height:1.8;}
+.ex-header-blue{background:linear-gradient(135deg,rgba(0,212,255,0.15),rgba(0,212,255,0.05));}
+.ex-header-purple{background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(124,58,237,0.05));}
+.ex-header-green{background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(16,185,129,0.05));}
+.ex-header-amber{background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(245,158,11,0.05));}
+.ex-header-red{background:linear-gradient(135deg,rgba(239,68,68,0.15),rgba(239,68,68,0.05));}
+
+/* ── INTERACTIVE CALCULATOR ── */
+.calc-box{background:var(--card);border-radius:12px;padding:2rem;border:1px solid var(--border);margin:1.5rem 0;}
+.calc-title{font-family:var(--font-mono);font-size:.75rem;color:var(--accent);letter-spacing:.2em;margin-bottom:1.5rem;}
+.calc-tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.calc-tab{font-family:var(--font-mono);font-size:.7rem;padding:.4rem .9rem;border-radius:4px;cursor:pointer;transition:all .2s;border:1px solid var(--border);color:var(--text3);background:transparent;}
+.calc-tab.active{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700;}
+.calc-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:1rem;}
+.field-group{display:flex;flex-direction:column;gap:.4rem;}
+.field-group label{font-family:var(--font-mono);font-size:.7rem;color:var(--text3);letter-spacing:.1em;}
+.field-group input{background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:var(--font-mono);font-size:.9rem;padding:.6rem .8rem;border-radius:6px;outline:none;transition:border-color .2s;}
+.field-group input:focus{border-color:var(--accent);}
+.field-group input:disabled{opacity:.4;cursor:not-allowed;}
+.calc-btn{background:linear-gradient(135deg,var(--accent2),var(--accent));color:white;border:none;padding:.7rem 1.5rem;border-radius:6px;font-family:var(--font-mono);font-size:.8rem;cursor:pointer;letter-spacing:.1em;transition:opacity .2s;}
+.calc-btn:hover{opacity:.85;}
+.calc-result{background:var(--bg3);border-radius:8px;padding:1rem;font-family:var(--font-mono);font-size:1rem;color:var(--accent3);margin-top:1rem;min-height:50px;border:1px solid rgba(245,158,11,0.2);}
+
+/* ── V-T GRAPH INTERACTIVE ── */
+.vt-interactive{background:var(--bg3);border-radius:12px;padding:1.5rem;border:1px solid var(--border);margin:1.5rem 0;}
+.vt-controls{display:flex;gap:1.5rem;margin-bottom:1rem;flex-wrap:wrap;}
+.vt-control{display:flex;flex-direction:column;gap:.4rem;}
+.vt-control label{font-family:var(--font-mono);font-size:.7rem;color:var(--text3);}
+.vt-control input[type=range]{width:150px;accent-color:var(--accent);}
+.vt-control span{font-family:var(--font-mono);font-size:.8rem;color:var(--accent);}
+
+/* ── SUMMARY TABLE ── */
+.summary-table{width:100%;border-collapse:collapse;margin:1.5rem 0;}
+.summary-table thead tr{background:linear-gradient(135deg,var(--accent2),rgba(124,58,237,0.5));}
+.summary-table th{padding:.9rem 1rem;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.1em;color:white;text-align:left;}
+.summary-table tbody tr{border-bottom:1px solid var(--border);transition:background .2s;}
+.summary-table tbody tr:hover{background:var(--card2);}
+.summary-table td{padding:.8rem 1rem;font-size:.9rem;color:var(--text2);}
+.summary-table td:first-child{color:var(--accent3);font-weight:600;}
+.summary-table td:nth-child(2){font-family:var(--font-mono);color:var(--accent);font-size:.85rem;}
+.summary-table td:nth-child(3){color:var(--accent4);}
+
+/* ── PROGRESS NAV ── */
+.progress-dots{display:flex;gap:.5rem;justify-content:center;padding:2rem;}
+.progress-dot{width:8px;height:8px;border-radius:50%;background:var(--text3);transition:all .3s;cursor:pointer;}
+.progress-dot.active{background:var(--accent);width:24px;border-radius:4px;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .compare-grid{grid-template-columns:1fr;}
+  .graph-container{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .hero h1{font-size:3rem;}
+  .freefall-container{flex-direction:column;align-items:center;}
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── HIGHLIGHT BOX ── */
+.highlight-box{background:linear-gradient(135deg,rgba(0,212,255,0.05),rgba(124,58,237,0.05));border:1px solid rgba(0,212,255,0.2);border-radius:10px;padding:1.2rem 1.5rem;margin:1rem 0;}
+.highlight-box p{color:var(--text2);font-size:.95rem;}
+.highlight-box strong{color:var(--accent);}
+
+/* ── TICKER ── */
+.ticker-wrap{overflow:hidden;background:var(--bg3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.5rem 0;margin:2rem 0;}
+.ticker{display:flex;gap:3rem;animation:ticker 18s linear infinite;white-space:nowrap;}
+.ticker span{font-family:var(--font-mono);font-size:.75rem;color:var(--text3);letter-spacing:.1em;}
+.ticker span strong{color:var(--accent);}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">IGCSE // PHYSICS</div>
+  <div class="nav-links">
+    <a href="#basics">Basics</a>
+    <a href="#speed">Speed</a>
+    <a href="#velocity">Velocity</a>
+    <a href="#acceleration">Acceleration</a>
+    <a href="#equations">Equations</a>
+    <a href="#graphs">Graphs</a>
+    <a href="#examples">Examples</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+  <div class="hero-content">
+    <div class="chapter-badge">CHAPTER 01 · IGCSE PHYSICS · CLASS 9</div>
+    <h1>Motion</h1>
+    <p class="hero-sub">Speed · Velocity · Acceleration · Equations of Motion</p>
+    <div class="hero-tags">
+      <span class="tag tag-blue">SCALAR & VECTOR</span>
+      <span class="tag tag-purple">KINEMATICS</span>
+      <span class="tag tag-green">EQUATIONS OF MOTION</span>
+      <span class="tag tag-amber">REAL-WORLD APPLICATIONS</span>
+    </div>
+    <div class="hero-anim">
+      <div class="speed-badge" id="speedBadge">v = 0 → 20 m/s</div>
+      <div class="track" style="top:30px;position:absolute;width:100%;">
+        <div class="trail trail-accel"></div>
+        <div class="obj obj-accel">🚗</div>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:20px;background:linear-gradient(180deg,#1e293b,#0f172a);border-radius:4px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span><strong>v = u + at</strong> &nbsp; First equation of motion</span>
+    <span><strong>s = ut + ½at²</strong> &nbsp; Second equation</span>
+    <span><strong>v² = u² + 2as</strong> &nbsp; Third equation</span>
+    <span><strong>g = 10 m/s²</strong> &nbsp; Free fall acceleration</span>
+    <span><strong>Gradient of d-t</strong> &nbsp; = Speed</span>
+    <span><strong>Area under v-t</strong> &nbsp; = Displacement</span>
+    <span><strong>v = u + at</strong> &nbsp; First equation of motion</span>
+    <span><strong>s = ut + ½at²</strong> &nbsp; Second equation</span>
+    <span><strong>v² = u² + 2as</strong> &nbsp; Third equation</span>
+    <span><strong>g = 10 m/s²</strong> &nbsp; Free fall acceleration</span>
+    <span><strong>Gradient of d-t</strong> &nbsp; = Speed</span>
+    <span><strong>Area under v-t</strong> &nbsp; = Displacement</span>
+  </div>
+</div>
+
+<!-- SECTION 1: BASICS -->
+<section class="section" id="basics">
+  <div class="section-header reveal">
+    <span class="section-num">01 · FUNDAMENTALS</span>
+    <h2 class="section-title">What is <span>Motion?</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="card-grid reveal">
+    <div class="card accent-blue">
+      <div class="card-icon">📍</div>
+      <h3>Motion Defined</h3>
+      <p>Motion is the <strong>change in position</strong> of an object with respect to time. To fully describe motion, we need: position, speed/velocity, and acceleration.</p>
+    </div>
+    <div class="card accent-purple">
+      <div class="card-icon">📏</div>
+      <h3>What we measure</h3>
+      <p>We measure <strong>distance</strong> (how far), <strong>speed/velocity</strong> (how fast), and <strong>acceleration</strong> (how quickly speed changes).</p>
+    </div>
+    <div class="card accent-amber">
+      <div class="card-icon">🧭</div>
+      <h3>Direction matters!</h3>
+      <p>Some quantities have direction (vectors), others do not (scalars). This distinction is <strong>critical</strong> in physics — a common exam trap!</p>
+    </div>
+  </div>
+
+  <!-- Scalar vs Vector -->
+  <div class="section-header reveal" style="margin-top:3rem;margin-bottom:1.5rem;">
+    <span class="section-num">01.1 · SCALAR vs VECTOR</span>
+    <h2 class="section-title" style="font-size:1.8rem;">Two Types of <span>Quantities</span></h2>
+  </div>
+
+  <div class="compare-grid reveal">
+    <div class="compare-card scalar">
+      <div class="compare-title s">◆ SCALAR QUANTITIES</div>
+      <p style="color:var(--text2);font-size:.9rem;margin-bottom:1rem;">Magnitude (size) only — NO direction needed</p>
+      <div class="compare-item"><div class="dot dot-amber"></div>Distance — e.g. 100 m</div>
+      <div class="compare-item"><div class="dot dot-amber"></div>Speed — e.g. 20 m/s</div>
+      <div class="compare-item"><div class="dot dot-amber"></div>Time — e.g. 5 s</div>
+      <div class="compare-item"><div class="dot dot-amber"></div>Mass — e.g. 70 kg</div>
+      <div class="compare-item"><div class="dot dot-amber"></div>Temperature — e.g. 37°C</div>
+    </div>
+    <div class="compare-card vector">
+      <div class="compare-title v">◆ VECTOR QUANTITIES</div>
+      <p style="color:var(--text2);font-size:.9rem;margin-bottom:1rem;">Magnitude AND direction — both are needed</p>
+      <div class="compare-item"><div class="dot dot-purple"></div>Displacement — e.g. 100 m North</div>
+      <div class="compare-item"><div class="dot dot-purple"></div>Velocity — e.g. 20 m/s East</div>
+      <div class="compare-item"><div class="dot dot-purple"></div>Acceleration — e.g. 5 m/s² downward</div>
+      <div class="compare-item"><div class="dot dot-purple"></div>Force — e.g. 30 N upward</div>
+      <div class="compare-item"><div class="dot dot-purple"></div>Momentum — e.g. 60 kg·m/s West</div>
+    </div>
+  </div>
+
+  <!-- Distance vs Displacement -->
+  <div class="demo-box reveal" style="margin-top:2rem;">
+    <div class="demo-title">INTERACTIVE DEMO · DISTANCE vs DISPLACEMENT</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;flex-wrap:wrap;">
+      <div>
+        <p style="color:var(--text2);font-size:.95rem;margin-bottom:1rem;">A student walks <strong style="color:var(--accent3)">6 m East</strong>, then <strong style="color:var(--accent2)">8 m North</strong>.</p>
+        <svg viewBox="0 0 260 200" style="width:100%;max-width:260px;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#f59e0b"/>
+            </marker>
+            <marker id="arrowPurple" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#a78bfa"/>
+            </marker>
+            <marker id="arrowCyan" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#00d4ff"/>
+            </marker>
+          </defs>
+          <!-- Grid -->
+          <line x1="30" y1="170" x2="230" y2="170" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <line x1="30" y1="170" x2="30" y2="20" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <!-- East path -->
+          <line x1="40" y1="155" x2="160" y2="155" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrowBlue)" stroke-dasharray="6,3">
+            <animate attributeName="stroke-dashoffset" from="200" to="0" dur="2s" repeatCount="indefinite"/>
+          </line>
+          <text x="90" y="148" fill="#f59e0b" font-size="11" font-family="Space Mono">6 m East</text>
+          <!-- North path -->
+          <line x1="166" y1="150" x2="166" y2="40" stroke="#a78bfa" stroke-width="3" marker-end="url(#arrowPurple)" stroke-dasharray="6,3">
+            <animate attributeName="stroke-dashoffset" from="200" to="0" dur="2s" begin="1s" repeatCount="indefinite"/>
+          </line>
+          <text x="172" y="100" fill="#a78bfa" font-size="11" font-family="Space Mono">8 m North</text>
+          <!-- Displacement -->
+          <line x1="42" y1="153" x2="162" y2="43" stroke="#00d4ff" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+          <text x="80" y="110" fill="#00d4ff" font-size="11" font-family="Space Mono">10 m</text>
+          <!-- Start/End dots -->
+          <circle cx="42" cy="155" r="5" fill="#10b981"/>
+          <text x="10" y="172" fill="#10b981" font-size="10" font-family="Space Mono">START</text>
+          <circle cx="166" cy="40" r="5" fill="#ef4444"/>
+          <text x="168" y="38" fill="#ef4444" font-size="10" font-family="Space Mono">END</text>
+        </svg>
+      </div>
+      <div>
+        <div class="highlight-box">
+          <p>📏 <strong>Distance</strong> = 6 + 8 = <strong style="color:var(--accent3)">14 m</strong><br><small style="color:var(--text3)">(total path length walked)</small></p>
+        </div>
+        <div class="highlight-box" style="border-color:rgba(124,58,237,0.3);background:rgba(124,58,237,0.05);">
+          <p>🧭 <strong>Displacement</strong> = √(6² + 8²) = √(36+64) = √100 = <strong style="color:#a78bfa">10 m NE</strong><br><small style="color:var(--text3)">(straight-line distance from start to end)</small></p>
+        </div>
+        <div class="highlight-box" style="border-color:rgba(0,212,255,0.3);">
+          <p>⚠ <strong>Key exam point:</strong> If an object returns to its starting point — displacement = <strong style="color:var(--accent)">0</strong>, but distance ≠ 0.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: SPEED -->
+<section class="section" id="speed" style="border-top:1px solid var(--border);">
+  <div class="section-header reveal">
+    <span class="section-num">02 · SPEED</span>
+    <h2 class="section-title">Speed — <span>How Fast?</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="formula-showcase reveal">
+    <div class="formula-card">
+      <div class="formula-name">SPEED FORMULA</div>
+      <div class="formula-eq">v = d / t</div>
+      <div class="formula-desc">v = speed (m/s)<br>d = distance (m)<br>t = time (s)</div>
+      <span class="formula-use">SI unit: m/s</span>
+    </div>
+    <div class="formula-card">
+      <div class="formula-name">REARRANGED FOR d</div>
+      <div class="formula-eq">d = v × t</div>
+      <div class="formula-desc">Use when speed and time are known, find distance</div>
+      <span class="formula-use">distance = speed × time</span>
+    </div>
+    <div class="formula-card">
+      <div class="formula-name">REARRANGED FOR t</div>
+      <div class="formula-eq">t = d / v</div>
+      <div class="formula-desc">Use when speed and distance are known, find time</div>
+      <span class="formula-use">time = distance / speed</span>
+    </div>
+  </div>
+
+  <!-- Animated speed demo -->
+  <div class="demo-box reveal">
+    <div class="demo-title">ANIMATION · UNIFORM SPEED vs ACCELERATING</div>
+    <p style="color:var(--text2);font-size:.85rem;margin-bottom:1rem;">Watch how equal vs unequal spacing shows constant speed vs acceleration:</p>
+    <div style="margin-bottom:1rem;">
+      <p style="font-family:var(--font-mono);font-size:.7rem;color:var(--accent3);margin-bottom:.3rem;">UNIFORM SPEED — equal distances in equal time</p>
+      <div class="track">
+        <div class="trail trail-uniform"></div>
+        <div class="obj obj-uniform">🔵</div>
+      </div>
+    </div>
+    <div style="margin-bottom:1rem;">
+      <p style="font-family:var(--font-mono);font-size:.7rem;color:var(--accent4);margin-bottom:.3rem;">ACCELERATING — covers more distance each second</p>
+      <div class="track">
+        <div class="trail trail-accel"></div>
+        <div class="obj obj-accel">🟢</div>
+      </div>
+    </div>
+    <div>
+      <p style="font-family:var(--font-mono);font-size:.7rem;color:var(--red);margin-bottom:.3rem;">DECELERATING — covers less distance each second</p>
+      <div class="track">
+        <div class="trail trail-decel"></div>
+        <div class="obj obj-decel">🔴</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: VELOCITY -->
+<section class="section" id="velocity" style="border-top:1px solid var(--border);">
+  <div class="section-header reveal">
+    <span class="section-num">03 · VELOCITY</span>
+    <h2 class="section-title">Velocity — Speed with <span>Direction</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="card-grid reveal">
+    <div class="card accent-purple" style="grid-column:span 1;">
+      <h3>Definition</h3>
+      <p>Velocity is <strong>displacement per unit time</strong>. It is a <strong>vector quantity</strong> — it requires both magnitude and direction.</p>
+      <div style="font-family:var(--font-mono);font-size:1.1rem;color:var(--accent);margin-top:1rem;padding:.8rem;background:rgba(0,212,255,0.07);border-radius:6px;">v = s / t</div>
+    </div>
+    <div class="card accent-blue">
+      <h3>Speed vs Velocity</h3>
+      <p>A car going around a roundabout at <strong>constant 20 m/s</strong> has constant <em>speed</em> — but its velocity is <em>always changing</em> because direction changes.</p>
+      <p style="margin-top:.6rem;color:var(--accent);font-size:.9rem;">∴ It IS accelerating!</p>
+    </div>
+  </div>
+
+  <!-- Circular motion demo -->
+  <div class="demo-box reveal" style="margin-top:1.5rem;">
+    <div class="demo-title">ANIMATION · CONSTANT SPEED, CHANGING VELOCITY (Circular Motion)</div>
+    <div style="display:flex;gap:2rem;align-items:center;flex-wrap:wrap;">
+      <div style="flex-shrink:0;">
+        <svg viewBox="0 0 220 220" width="220" height="220" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="110" cy="110" r="80" stroke="rgba(0,212,255,0.15)" stroke-width="2" fill="none" stroke-dasharray="6,4"/>
+          <circle cx="110" cy="110" r="4" fill="rgba(0,212,255,0.3)"/>
+          <text x="103" y="118" fill="var(--text3)" font-size="9" font-family="Space Mono">centre</text>
+          <!-- Moving object -->
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0 110 110" to="360 110 110" dur="4s" repeatCount="indefinite"/>
+            <circle cx="190" cy="110" r="12" fill="rgba(124,58,237,0.8)"/>
+            <text cx="190" cy="110" x="184" y="114" fill="white" font-size="10">🚗</text>
+            <!-- velocity arrow tangent -->
+            <line x1="190" y1="98" x2="190" y2="68" stroke="#a78bfa" stroke-width="2.5">
+              <marker id="av" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                <polygon points="0 0, 6 2.5, 0 5" fill="#a78bfa"/>
+              </marker>
+            </line>
+          </g>
+          <!-- Speed label -->
+          <text x="60" y="200" fill="var(--accent3)" font-size="10" font-family="Space Mono">speed = constant</text>
+          <text x="50" y="215" fill="#a78bfa" font-size="10" font-family="Space Mono">velocity = changing!</text>
+        </svg>
+      </div>
+      <div style="flex:1;min-width:200px;">
+        <div class="highlight-box">
+          <p>🏎 The car moves at <strong>constant speed</strong> around the circle.</p>
+        </div>
+        <div class="highlight-box" style="border-color:rgba(124,58,237,0.3);background:rgba(124,58,237,0.05);">
+          <p>🔄 But its <strong>direction</strong> is always changing → <strong>velocity always changing</strong>.</p>
+        </div>
+        <div class="highlight-box">
+          <p>⚡ Since velocity changes → object is <strong>accelerating</strong> (centripetal acceleration towards centre).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: ACCELERATION -->
+<section class="section" id="acceleration" style="border-top:1px solid var(--border);">
+  <div class="section-header reveal">
+    <span class="section-num">04 · ACCELERATION</span>
+    <h2 class="section-title">Acceleration — Rate of <span>Velocity Change</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="formula-showcase reveal">
+    <div class="formula-card">
+      <div class="formula-name">ACCELERATION</div>
+      <div class="formula-eq">a = (v−u) / t</div>
+      <div class="formula-desc">v = final velocity<br>u = initial velocity<br>t = time taken</div>
+      <span class="formula-use">SI unit: m/s²</span>
+    </div>
+    <div class="formula-card" style="border-color:rgba(16,185,129,0.2);">
+      <div class="formula-name">POSITIVE ACCEL.</div>
+      <div class="formula-eq" style="color:var(--accent4);">a > 0</div>
+      <div class="formula-desc">Velocity is increasing — object is speeding up</div>
+      <span class="formula-use" style="background:rgba(16,185,129,0.1);color:var(--accent4);">e.g. Car accelerating</span>
+    </div>
+    <div class="formula-card" style="border-color:rgba(239,68,68,0.2);">
+      <div class="formula-name">DECELERATION</div>
+      <div class="formula-eq" style="color:var(--red);">a < 0</div>
+      <div class="formula-desc">Velocity is decreasing — object is slowing down (negative acceleration)</div>
+      <span class="formula-use" style="background:rgba(239,68,68,0.1);color:var(--red);">e.g. Car braking</span>
+    </div>
+    <div class="formula-card" style="border-color:rgba(245,158,11,0.2);">
+      <div class="formula-name">ZERO ACCEL.</div>
+      <div class="formula-eq" style="color:var(--accent3);">a = 0</div>
+      <div class="formula-desc">Velocity is constant — object moves at uniform speed in straight line</div>
+      <span class="formula-use" style="background:rgba(245,158,11,0.1);color:var(--accent3);">e.g. Cruise control</span>
+    </div>
+  </div>
+
+  <!-- Worked example -->
+  <div class="demo-box reveal">
+    <div class="demo-title">WORKED EXAMPLE · CALCULATING ACCELERATION</div>
+    <p style="color:var(--text2);margin-bottom:1rem;">A train accelerates from <strong style="color:var(--accent3)">5 m/s</strong> to <strong style="color:var(--accent4)">25 m/s</strong> in <strong style="color:var(--accent)">4 seconds</strong>.</p>
+    <div class="derive-steps">
+      <div class="derive-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <strong>Write down what we know</strong>
+          <p>Initial velocity u = 5 m/s &nbsp;|&nbsp; Final velocity v = 25 m/s &nbsp;|&nbsp; Time t = 4 s</p>
+        </div>
+      </div>
+      <div class="derive-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <strong>Write the formula</strong>
+          <div class="step-eq">a = (v − u) / t</div>
+        </div>
+      </div>
+      <div class="derive-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <strong>Substitute the values</strong>
+          <div class="step-eq">a = (25 − 5) / 4 = 20 / 4</div>
+        </div>
+      </div>
+      <div class="derive-step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <strong>Final Answer</strong>
+          <div class="step-eq">a = 5 m/s²</div>
+          <p>The train accelerates at 5 metres per second squared.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: EQUATIONS OF MOTION -->
+<section class="section" id="equations" style="border-top:1px solid var(--border);">
+  <div class="section-header reveal">
+    <span class="section-num">05 · EQUATIONS OF MOTION</span>
+    <h2 class="section-title">The 4 <span>Equations</span> — Where Do They Come From?</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="highlight-box reveal">
+    <p>⚠ <strong>These equations only apply when acceleration is UNIFORM (constant).</strong> Variables: u = initial velocity, v = final velocity, a = acceleration, t = time, s = displacement.</p>
+  </div>
+
+  <!-- EQ 1 DERIVATION -->
+  <div style="margin:2rem 0;" class="reveal">
+    <h3 style="font-family:var(--font-head);font-size:1.4rem;color:var(--accent);margin-bottom:1rem;">① v = u + at &nbsp;<small style="color:var(--text3);font-size:.9rem;font-family:var(--font-body);">(No distance involved)</small></h3>
+    <div class="derive-steps">
+      <div class="derive-step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Start with the definition of acceleration</strong>
+          <div class="step-eq">a = (v − u) / t</div>
+        </div>
+      </div>
+      <div class="derive-step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Multiply both sides by t</strong>
+          <div class="step-eq">a × t = v − u</div>
+        </div>
+      </div>
+      <div class="derive-step">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Rearrange to get v alone</strong>
+          <div class="step-eq">v = u + at ✓</div>
+          <p style="color:var(--accent4);">This is the 1st equation of motion.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EQ 2 DERIVATION -->
+  <div style="margin:2rem 0;" class="reveal">
+    <h3 style="font-family:var(--font-head);font-size:1.4rem;color:var(--accent2);margin-bottom:1rem;">② s = ut + ½at² &nbsp;<small style="color:var(--text3);font-size:.9rem;font-family:var(--font-body);">(No final velocity)</small></h3>
+    <div class="derive-steps">
+      <div class="derive-step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Displacement = area under v-t graph (trapezium)</strong>
+          <div class="step-eq">s = ½ × (u + v) × t</div>
+        </div>
+      </div>
+      <div class="derive-step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Substitute v = u + at from Equation 1</strong>
+          <div class="step-eq">s = ½ × (u + u + at) × t</div>
+        </div>
+      </div>
+      <div class="derive-step">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Simplify</strong>
+          <div class="step-eq">s = ½ × (2u + at) × t = ut + ½at² ✓</div>
+          <p style="color:var(--accent4);">This is the 2nd equation of motion.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EQ 3 DERIVATION -->
+  <div style="margin:2rem 0;" class="reveal">
+    <h3 style="font-family:var(--font-head);font-size:1.4rem;color:var(--accent4);margin-bottom:1rem;">③ v² = u² + 2as &nbsp;<small style="color:var(--text3);font-size:.9rem;font-family:var(--font-body);">(No time involved)</small></h3>
+    <div class="derive-steps">
+      <div class="derive-step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Start with Eq 1: v = u + at &nbsp;→ square both sides</strong>
+          <div class="step-eq">v² = (u + at)² = u² + 2uat + a²t²</div>
+        </div>
+      </div>
+      <div class="derive-step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Factor the right side</strong>
+          <div class="step-eq">v² = u² + 2a(ut + ½at²)</div>
+        </div>
+      </div>
+      <div class="derive-step">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Recognise that (ut + ½at²) = s from Eq 2</strong>
+          <div class="step-eq">v² = u² + 2as ✓</div>
+          <p style="color:var(--accent4);">This is the 3rd equation of motion. Use when time is not known.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EQ 4 -->
+  <div style="margin:2rem 0;" class="reveal">
+    <h3 style="font-family:var(--font-head);font-size:1.4rem;color:var(--accent3);margin-bottom:1rem;">④ s = ½(u + v)t &nbsp;<small style="color:var(--text3);font-size:.9rem;font-family:var(--font-body);">(No acceleration)</small></h3>
+    <div class="demo-box">
+      <div class="demo-title">GEOMETRIC DERIVATION — Area under v-t graph</div>
+      <svg viewBox="0 0 400 200" style="width:100%;max-width:400px;" xmlns="http://www.w3.org/2000/svg">
+        <rect x="50" y="20" width="300" height="140" fill="rgba(0,212,255,0.03)" rx="4"/>
+        <!-- axes -->
+        <line x1="60" y1="155" x2="340" y2="155" stroke="var(--text3)" stroke-width="1.5"/>
+        <line x1="60" y1="20" x2="60" y2="160" stroke="var(--text3)" stroke-width="1.5"/>
+        <!-- trapezoid fill -->
+        <polygon points="60,120 340,60 340,155 60,155" fill="rgba(0,212,255,0.08)" stroke="none"/>
+        <!-- v-t line -->
+        <line x1="60" y1="120" x2="340" y2="60" stroke="var(--accent)" stroke-width="2.5"/>
+        <!-- labels -->
+        <text x="40" y="124" fill="var(--accent3)" font-size="11" font-family="Space Mono">u</text>
+        <text x="343" y="64" fill="var(--accent3)" font-size="11" font-family="Space Mono">v</text>
+        <text x="185" y="172" fill="var(--text3)" font-size="11" font-family="Space Mono">t</text>
+        <text x="5" y="95" fill="var(--text3)" font-size="11" font-family="Space Mono">v (m/s)</text>
+        <text x="155" y="100" fill="rgba(0,212,255,0.6)" font-size="13" font-family="Space Mono">AREA = s</text>
+        <text x="130" y="118" fill="rgba(0,212,255,0.5)" font-size="11" font-family="Space Mono">= ½(u+v)×t</text>
+        <!-- vertical lines -->
+        <line x1="60" y1="120" x2="60" y2="155" stroke="var(--accent3)" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="340" y1="60" x2="340" y2="155" stroke="var(--accent3)" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="350" y="160" fill="var(--text3)" font-size="10" font-family="Space Mono">time</text>
+      </svg>
+      <p style="color:var(--text2);font-size:.9rem;margin-top:.5rem;">The displacement = area of trapezium = ½ × (sum of parallel sides) × height = ½(u + v) × t</p>
+    </div>
+  </div>
+
+  <!-- Equation chooser table -->
+  <div class="card reveal" style="margin-top:1rem;">
+    <h3 style="margin-bottom:1rem;">🧭 Which Equation to Use?</h3>
+    <table class="summary-table">
+      <thead><tr><th>Equation</th><th>Formula</th><th>Missing Variable</th><th>Use When...</th></tr></thead>
+      <tbody>
+        <tr><td>Eq 1</td><td>v = u + at</td><td>s (displacement)</td><td>Distance not involved</td></tr>
+        <tr><td>Eq 2</td><td>s = ut + ½at²</td><td>v (final velocity)</td><td>Final velocity not needed</td></tr>
+        <tr><td>Eq 3</td><td>v² = u² + 2as</td><td>t (time)</td><td>Time not given or needed</td></tr>
+        <tr><td>Eq 4</td><td>s = ½(u+v)t</td><td>a (acceleration)</td><td>Acceleration not involved</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Interactive Calculator -->
+  <div class="calc-box reveal">
+    <div class="calc-title">⚡ INTERACTIVE CALCULATOR · EQUATIONS OF MOTION</div>
+    <div class="calc-tabs">
+      <button class="calc-tab active" onclick="switchEq(1)">v = u + at</button>
+      <button class="calc-tab" onclick="switchEq(2)">s = ut + ½at²</button>
+      <button class="calc-tab" onclick="switchEq(3)">v² = u² + 2as</button>
+      <button class="calc-tab" onclick="switchEq(4)">s = ½(u+v)t</button>
+    </div>
+    <div id="calcFields" class="calc-fields"></div>
+    <button class="calc-btn" onclick="calculate()">CALCULATE →</button>
+    <div class="calc-result" id="calcResult">Enter values above and click CALCULATE</div>
+  </div>
+</section>
+
+<!-- SECTION 6: GRAPHS -->
+<section class="section" id="graphs" style="border-top:1px solid var(--border);">
+  <div class="section-header reveal">
+    <span class="section-num">06 · MOTION GRAPHS</span>
+    <h2 class="section-title">Reading <span>Motion Graphs</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="graph-container reveal">
+    <div class="graph-card">
+      <div class="graph-title">DISTANCE–TIME GRAPH (d-t)</div>
+      <canvas id="dtCanvas" height="200"></canvas>
+      <div class="graph-key">
+        <div class="graph-key-item"><div class="key-line" style="background:#00d4ff;"></div>Constant speed (steep = fast)</div>
+        <div class="graph-key-item"><div class="key-line" style="background:#f59e0b;"></div>Stationary (horizontal)</div>
+        <div class="graph-key-item"><div class="key-line" style="background:#10b981;"></div>Accelerating (curve)</div>
+      </div>
+      <div class="highlight-box" style="margin-top:1rem;">
+        <p>📐 <strong>Gradient</strong> of d-t graph = <strong style="color:var(--accent)">Speed</strong></p>
+      </div>
+    </div>
+    <div class="graph-card">
+      <div class="graph-title">VELOCITY–TIME GRAPH (v-t)</div>
+      <canvas id="vtCanvas" height="200"></canvas>
+      <div class="graph-key">
+        <div class="graph-key-item"><div class="key-line" style="background:#a78bfa;"></div>Uniform acceleration</div>
+        <div class="graph-key-item"><div class="key-line" style="background:#f59e0b;"></div>Constant velocity</div>
+        <div class="graph-key-item"><div class="key-line" style="background:#ef4444;"></div>Deceleration</div>
+      </div>
+      <div class="highlight-box" style="margin-top:1rem;">
+        <p>📐 <strong>Gradient</strong> = <strong style="color:var(--accent)">Acceleration</strong> &nbsp;|&nbsp; 📦 <strong>Area</strong> = <strong style="color:var(--accent4)">Displacement</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Free Fall -->
+  <div class="section-header reveal" style="margin-top:3rem;margin-bottom:1.5rem;">
+    <span class="section-num">06.1 · FREE FALL</span>
+    <h2 class="section-title" style="font-size:1.8rem;">Free Fall & <span>Gravity</span></h2>
+  </div>
+
+  <div class="demo-box reveal">
+    <div class="demo-title">ANIMATION · FREE FALL UNDER GRAVITY (g = 10 m/s²)</div>
+    <div class="freefall-container">
+      <div style="position:relative;">
+        <div class="freefall-track">
+          <div class="freefall-ball"></div>
+          <div class="ff-markers">
+            <span class="ff-marker">0 m</span>
+            <span class="ff-marker">5 m</span>
+            <span class="ff-marker">20 m</span>
+            <span class="ff-marker">45 m</span>
+            <span class="ff-marker">80 m</span>
+          </div>
+        </div>
+        <p style="font-family:var(--font-mono);font-size:.65rem;color:var(--text3);text-align:center;margin-top:.5rem;">HEIGHT</p>
+      </div>
+      <div class="freefall-data">
+        <p style="color:var(--text2);margin-bottom:1rem;font-size:.9rem;">Each second, the ball's velocity increases by <strong style="color:var(--accent3)">10 m/s</strong></p>
+        <table class="ff-table">
+          <thead><tr><th>Time (s)</th><th>Velocity (m/s)</th><th>Distance fallen (m)</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>1</td><td>10</td><td>5</td></tr>
+            <tr><td>2</td><td>20</td><td>20</td></tr>
+            <tr><td>3</td><td>30</td><td>45</td></tr>
+            <tr><td>4</td><td>40</td><td>80</td></tr>
+            <tr><td>5</td><td>50</td><td>125</td></tr>
+          </tbody>
+        </table>
+        <div class="highlight-box" style="margin-top:1rem;">
+          <p>Using: <strong>v = u + gt</strong> and <strong>s = ½gt²</strong><br>
+          where u = 0 (dropped from rest), g = 10 m/s²</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: REAL WORLD EXAMPLES -->
+<section class="section" id="examples" style="border-top:1px solid var(--border);">
+  <div class="section-header reveal">
+    <span class="section-num">07 · REAL WORLD</span>
+    <h2 class="section-title">Motion in the <span>Real World</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="examples-grid reveal">
+    <div class="example-card">
+      <div class="example-header ex-header-blue">
+        <div class="example-icon">🚗</div>
+        <div class="example-name">Car Braking</div>
+      </div>
+      <div class="example-body">
+        <p>A car travelling at <strong>30 m/s</strong> brakes and stops after <strong>45 m</strong>. Find the deceleration.</p>
+        <div class="example-calc">
+          u = 30 m/s, v = 0, s = 45 m<br>
+          Use: v² = u² + 2as<br>
+          0 = 900 + 2a(45)<br>
+          a = −900/90 = −10 m/s²<br>
+          ∴ Deceleration = 10 m/s²
+        </div>
+      </div>
+    </div>
+    <div class="example-card">
+      <div class="example-header ex-header-purple">
+        <div class="example-icon">✈️</div>
+        <div class="example-name">Aircraft Takeoff</div>
+      </div>
+      <div class="example-body">
+        <p>A plane accelerates from rest at <strong>3 m/s²</strong> and needs <strong>60 m/s</strong> to take off. Find runway needed.</p>
+        <div class="example-calc">
+          u = 0, v = 60 m/s, a = 3 m/s²<br>
+          Use: v² = u² + 2as<br>
+          3600 = 0 + 2(3)s<br>
+          s = 3600/6 = 600 m<br>
+          ∴ Runway needed = 600 m
+        </div>
+      </div>
+    </div>
+    <div class="example-card">
+      <div class="example-header ex-header-amber">
+        <div class="example-icon">🏀</div>
+        <div class="example-name">Ball Thrown Up</div>
+      </div>
+      <div class="example-body">
+        <p>A ball is thrown upward at <strong>20 m/s</strong>. Find max height and time to reach it. (g = 10 m/s²)</p>
+        <div class="example-calc">
+          u = 20, v = 0 (at top), a = −10<br>
+          Time: v = u + at<br>
+          0 = 20 − 10t → t = 2 s<br>
+          Height: v² = u² + 2as<br>
+          0 = 400 − 20s → s = 20 m
+        </div>
+      </div>
+    </div>
+    <div class="example-card">
+      <div class="example-header ex-header-green">
+        <div class="example-icon">🚂</div>
+        <div class="example-name">Train Acceleration</div>
+      </div>
+      <div class="example-body">
+        <p>A train starts from rest and reaches <strong>25 m/s</strong> in <strong>50 seconds</strong>. Find acceleration and distance.</p>
+        <div class="example-calc">
+          u = 0, v = 25, t = 50 s<br>
+          a = (v−u)/t = 25/50 = 0.5 m/s²<br>
+          s = ut + ½at²<br>
+          s = 0 + ½(0.5)(2500)<br>
+          s = 625 m
+        </div>
+      </div>
+    </div>
+    <div class="example-card">
+      <div class="example-header ex-header-red">
+        <div class="example-icon">🪂</div>
+        <div class="example-name">Skydiver — Terminal Velocity</div>
+      </div>
+      <div class="example-body">
+        <p>A skydiver initially accelerates at <strong>10 m/s²</strong>. As air resistance increases, acceleration decreases until they reach <strong>terminal velocity</strong>.</p>
+        <div class="example-calc">
+          Initially: a = g = 10 m/s²<br>
+          As v increases → air resistance ↑<br>
+          Net force ↓ → acceleration ↓<br>
+          When weight = drag:<br>
+          a = 0 → terminal velocity (~55 m/s)
+        </div>
+      </div>
+    </div>
+    <div class="example-card">
+      <div class="example-header ex-header-blue" style="background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(16,185,129,0.05));">
+        <div class="example-icon">🚴</div>
+        <div class="example-name">Cyclist Speed</div>
+      </div>
+      <div class="example-body">
+        <p>A cyclist covers <strong>3 km</strong> in <strong>10 minutes</strong>. Find average speed in m/s.</p>
+        <div class="example-calc">
+          d = 3 km = 3000 m<br>
+          t = 10 min = 600 s<br>
+          v = d/t = 3000/600<br>
+          v = 5 m/s<br>
+          ≈ 18 km/h
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Table -->
+  <div class="card reveal" style="margin-top:2rem;">
+    <h3 style="margin-bottom:1.2rem;font-family:var(--font-head);">📋 Complete Chapter Summary</h3>
+    <table class="summary-table">
+      <thead><tr><th>Concept</th><th>Formula / Value</th><th>SI Unit</th><th>Scalar/Vector</th></tr></thead>
+      <tbody>
+        <tr><td>Speed</td><td>v = d / t</td><td>m/s</td><td>Scalar</td></tr>
+        <tr><td>Velocity</td><td>v = s / t (+ direction)</td><td>m/s</td><td>Vector</td></tr>
+        <tr><td>Acceleration</td><td>a = (v−u) / t</td><td>m/s²</td><td>Vector</td></tr>
+        <tr><td>Equation 1</td><td>v = u + at</td><td>—</td><td>—</td></tr>
+        <tr><td>Equation 2</td><td>s = ut + ½at²</td><td>—</td><td>—</td></tr>
+        <tr><td>Equation 3</td><td>v² = u² + 2as</td><td>—</td><td>—</td></tr>
+        <tr><td>Equation 4</td><td>s = ½(u+v)t</td><td>—</td><td>—</td></tr>
+        <tr><td>Gradient of d-t</td><td>= Speed</td><td>m/s</td><td>—</td></tr>
+        <tr><td>Gradient of v-t</td><td>= Acceleration</td><td>m/s²</td><td>—</td></tr>
+        <tr><td>Area under v-t</td><td>= Displacement</td><td>m</td><td>—</td></tr>
+        <tr><td>Free fall (g)</td><td>= 10 m/s²</td><td>m/s²</td><td>Vector (down)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div style="height:4rem;"></div>
+
+<script>
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ── DRAW d-t GRAPH ──
+function drawDT(){
+  const canvas=document.getElementById('dtCanvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width=canvas.offsetWidth||400;
+  const H=canvas.height=220;
+  ctx.clearRect(0,0,W,H);
+  const pad={l:50,r:20,t:20,b:40};
+  const gW=W-pad.l-pad.r,gH=H-pad.t-pad.b;
+
+  // background
+  ctx.fillStyle='rgba(15,21,40,0.5)';ctx.fillRect(0,0,W,H);
+
+  // grid
+  ctx.strokeStyle='rgba(255,255,255,0.05)';ctx.lineWidth=1;
+  for(let i=0;i<=5;i++){
+    const x=pad.l+i*gW/5,y=pad.t+i*gH/5;
+    ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,pad.t+gH);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+gW,y);ctx.stroke();
+  }
+
+  // axes
+  ctx.strokeStyle='rgba(155,168,196,0.6)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(pad.l,pad.t);ctx.lineTo(pad.l,pad.t+gH);ctx.lineTo(pad.l+gW,pad.t+gH);ctx.stroke();
+
+  // labels
+  ctx.fillStyle='rgba(155,168,196,0.7)';ctx.font='11px Space Mono';
+  ctx.fillText('d (m)',4,pad.t+gH/2);ctx.fillText('time (s)',pad.l+gW/2-20,H-5);
+
+  // Line 1: constant speed (straight line)
+  ctx.strokeStyle='#00d4ff';ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(pad.l,pad.t+gH);ctx.lineTo(pad.l+gW*0.45,pad.t+gH*0.2);ctx.stroke();
+
+  // Line 2: stationary (flat)
+  ctx.strokeStyle='#f59e0b';ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(pad.l+gW*0.45,pad.t+gH*0.2);ctx.lineTo(pad.l+gW*0.65,pad.t+gH*0.2);ctx.stroke();
+
+  // Line 3: accelerating (curve)
+  ctx.strokeStyle='#10b981';ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(pad.l+gW*0.65,pad.t+gH*0.2);
+  for(let i=0;i<=30;i++){
+    const t=i/30;const x=pad.l+gW*0.65+t*gW*0.35;
+    const y=pad.t+gH*0.2-t*t*gH*0.18;
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }ctx.stroke();
+
+  // Legend
+  ctx.font='10px Space Mono';
+  ctx.fillStyle='#00d4ff';ctx.fillText('constant speed',pad.l+5,pad.t+15);
+  ctx.fillStyle='#f59e0b';ctx.fillText('stationary',pad.l+gW*0.45+5,pad.t+gH*0.2-8);
+  ctx.fillStyle='#10b981';ctx.fillText('accelerating',pad.l+gW*0.72,pad.t+15);
+}
+
+// ── DRAW v-t GRAPH ──
+function drawVT(){
+  const canvas=document.getElementById('vtCanvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width=canvas.offsetWidth||400;
+  const H=canvas.height=220;
+  ctx.clearRect(0,0,W,H);
+  const pad={l:50,r:20,t:20,b:40};
+  const gW=W-pad.l-pad.r,gH=H-pad.t-pad.b;
+
+  ctx.fillStyle='rgba(15,21,40,0.5)';ctx.fillRect(0,0,W,H);
+
+  ctx.strokeStyle='rgba(255,255,255,0.05)';ctx.lineWidth=1;
+  for(let i=0;i<=5;i++){
+    const x=pad.l+i*gW/5,y=pad.t+i*gH/5;
+    ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,pad.t+gH);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+gW,y);ctx.stroke();
+  }
+
+  ctx.strokeStyle='rgba(155,168,196,0.6)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(pad.l,pad.t);ctx.lineTo(pad.l,pad.t+gH);ctx.lineTo(pad.l+gW,pad.t+gH);ctx.stroke();
+
+  ctx.fillStyle='rgba(155,168,196,0.7)';ctx.font='11px Space Mono';
+  ctx.fillText('v (m/s)',4,pad.t+gH/2);ctx.fillText('time (s)',pad.l+gW/2-20,H-5);
+
+  // fill area (displacement)
+  const p1x=pad.l,p1y=pad.t+gH;
+  const p2x=pad.l+gW*0.35,p2y=pad.t+gH*0.25;
+  const p3x=pad.l+gW*0.60,p3y=pad.t+gH*0.25;
+  const p4x=pad.l+gW*0.85,p4y=pad.t+gH;
+  ctx.fillStyle='rgba(0,212,255,0.07)';
+  ctx.beginPath();ctx.moveTo(p1x,p1y);ctx.lineTo(p2x,p2y);ctx.lineTo(p3x,p3y);ctx.lineTo(p4x,p4y);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(0,212,255,0.4)';ctx.font='10px Space Mono';
+  ctx.fillText('area = displacement',pad.l+gW*0.25,pad.t+gH*0.7);
+
+  // acceleration phase
+  ctx.strokeStyle='#a78bfa';ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(p1x,p1y);ctx.lineTo(p2x,p2y);ctx.stroke();
+
+  // constant velocity
+  ctx.strokeStyle='#f59e0b';ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(p2x,p2y);ctx.lineTo(p3x,p3y);ctx.stroke();
+
+  // deceleration
+  ctx.strokeStyle='#ef4444';ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(p3x,p3y);ctx.lineTo(p4x,p4y);ctx.stroke();
+
+  ctx.font='10px Space Mono';
+  ctx.fillStyle='#a78bfa';ctx.fillText('accel.',pad.l+5,pad.t+gH*0.55);
+  ctx.fillStyle='#f59e0b';ctx.fillText('const. v',p2x+8,p2y-8);
+  ctx.fillStyle='#ef4444';ctx.fillText('decel.',p3x+8,p3y+15);
+}
+
+window.addEventListener('load',()=>{drawDT();drawVT();});
+window.addEventListener('resize',()=>{drawDT();drawVT();});
+
+// ── CALCULATOR ──
+let currentEq=1;
+const eqConfigs={
+  1:{fields:['u (initial velocity, m/s)','a (acceleration, m/s²)','t (time, s)'],keys:['u','a','t'],
+     calc:(f)=>{const r=f.u+f.a*f.t;return`v = u + at = ${f.u} + ${f.a}×${f.t} = ${r.toFixed(3)} m/s`;}},
+  2:{fields:['u (initial velocity, m/s)','a (acceleration, m/s²)','t (time, s)'],keys:['u','a','t'],
+     calc:(f)=>{const r=f.u*f.t+0.5*f.a*f.t*f.t;return`s = ut + ½at² = ${f.u}×${f.t} + 0.5×${f.a}×${f.t}² = ${r.toFixed(3)} m`;}},
+  3:{fields:['u (initial velocity, m/s)','a (acceleration, m/s²)','s (displacement, m)'],keys:['u','a','s'],
+     calc:(f)=>{const r=Math.sqrt(Math.abs(f.u*f.u+2*f.a*f.s));return`v² = u² + 2as = ${f.u*f.u} + 2×${f.a}×${f.s} = ${(f.u*f.u+2*f.a*f.s).toFixed(2)}\nv = ${r.toFixed(3)} m/s`;}},
+  4:{fields:['u (initial velocity, m/s)','v (final velocity, m/s)','t (time, s)'],keys:['u','v','t'],
+     calc:(f)=>{const r=0.5*(f.u+f.v)*f.t;return`s = ½(u+v)t = 0.5×(${f.u}+${f.v})×${f.t} = ${r.toFixed(3)} m`;}},
+};
+
+function switchEq(n){
+  currentEq=n;
+  document.querySelectorAll('.calc-tab').forEach((t,i)=>t.classList.toggle('active',i===n-1));
+  renderFields();
+  document.getElementById('calcResult').textContent='Enter values above and click CALCULATE';
+}
+
+function renderFields(){
+  const cfg=eqConfigs[currentEq];
+  const div=document.getElementById('calcFields');
+  div.innerHTML=cfg.fields.map((label,i)=>`
+    <div class="field-group">
+      <label>${cfg.keys[i].toUpperCase()}: ${label}</label>
+      <input type="number" id="field_${cfg.keys[i]}" placeholder="e.g. ${[0,5,10,20][i]}" step="any">
+    </div>`).join('');
+}
+
+function calculate(){
+  const cfg=eqConfigs[currentEq];
+  const vals={};
+  let valid=true;
+  cfg.keys.forEach(k=>{
+    const v=parseFloat(document.getElementById('field_'+k).value);
+    if(isNaN(v)){valid=false;}else{vals[k]=v;}
+  });
+  const res=document.getElementById('calcResult');
+  if(!valid){res.textContent='⚠ Please enter all values.';res.style.color='var(--red)';return;}
+  res.style.color='var(--accent3)';
+  res.textContent=cfg.calc(vals);
+}
+
+renderFields();
+</script>
+</body>
+</html>
